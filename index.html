@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gopi Bharath Makkena — Cloud, DevOps & Automation Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #FFFFFF;
+    --bg-alt: #F5F5F7;
+    --text: #1D1D1F;
+    --muted: #6E6E73;
+    --accent: #0071E3;
+    --accent-dark: #0058B0;
+    --divider: #D2D2D7;
+    --radius: 20px;
+    --font: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:var(--font);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+  }
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:980px; margin:0 auto; padding:0 24px;}
+
+  /* Nav */
+  header{
+    position:sticky; top:0; z-index:100;
+    background:rgba(255,255,255,0.8);
+    backdrop-filter:saturate(180%) blur(20px);
+    -webkit-backdrop-filter:saturate(180%) blur(20px);
+    border-bottom:1px solid var(--divider);
+  }
+  .navbar{
+    max-width:980px; margin:0 auto; padding:0 24px;
+    height:52px; display:flex; align-items:center; justify-content:space-between;
+  }
+  .navbar .brand{font-size:14px; font-weight:600;}
+  .navlinks{display:flex; gap:2rem;}
+  .navlinks a{font-size:12.5px; color:var(--text); font-weight:400; opacity:0.85;}
+  .navlinks a:hover{opacity:1; color:var(--accent);}
+  .nav-cta{
+    font-size:12.5px; background:var(--accent); color:#fff;
+    padding:6px 14px; border-radius:980px; font-weight:500;
+  }
+  .nav-cta:hover{background:var(--accent-dark);}
+
+  /* Hero */
+  .hero{
+    padding:96px 24px 72px; text-align:center;
+    background:linear-gradient(180deg, #FBFBFD 0%, #FFFFFF 100%);
+  }
+  .eyebrow{
+    font-size:15px; color:var(--muted); font-weight:600; margin-bottom:8px;
+  }
+  .hero h1{
+    font-size:56px; font-weight:700; letter-spacing:-0.015em;
+    line-height:1.07; max-width:760px; margin:0 auto 20px;
+  }
+  .hero .sub{
+    font-size:21px; color:var(--muted); max-width:600px; margin:0 auto 36px;
+    font-weight:400; line-height:1.4;
+  }
+  .hero-ctas{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:17px; padding:11px 22px; border-radius:980px; font-weight:400;
+    transition:all .18s ease;
+  }
+  .btn-primary{background:var(--accent); color:#fff;}
+  .btn-primary:hover{background:var(--accent-dark);}
+  .btn-secondary{color:var(--accent);}
+  .btn-secondary:hover{text-decoration:underline;}
+
+  /* Stat strip */
+  .stats{
+    display:grid; grid-template-columns:repeat(4,1fr);
+    max-width:900px; margin:64px auto 0; padding:0 24px;
+    gap:8px;
+  }
+  .stat{text-align:center; padding:20px 8px;}
+  .stat .num{font-size:40px; font-weight:700; letter-spacing:-0.02em; color:var(--text);}
+  .stat .label{font-size:13px; color:var(--muted); margin-top:4px;}
+
+  /* Section shell */
+  section{padding:96px 0;}
+  section.alt{background:var(--bg-alt);}
+  .section-head{text-align:center; max-width:640px; margin:0 auto 56px;}
+  .section-head .kicker{font-size:15px; color:var(--accent); font-weight:600; margin-bottom:10px;}
+  .section-head h2{font-size:40px; font-weight:700; letter-spacing:-0.015em; margin-bottom:14px; line-height:1.1;}
+  .section-head p{font-size:19px; color:var(--muted); line-height:1.45;}
+
+  /* Experience */
+  .exp-list{display:flex; flex-direction:column; gap:0;}
+  .exp-item{
+    display:grid; grid-template-columns:200px 1fr; gap:32px;
+    padding:36px 0; border-top:1px solid var(--divider);
+  }
+  .exp-item:first-child{border-top:none;}
+  .exp-item .period{font-size:14px; color:var(--muted); padding-top:4px; font-weight:500;}
+  .exp-item h3{font-size:21px; font-weight:600; margin-bottom:2px;}
+  .exp-item .org{font-size:16px; color:var(--accent); margin-bottom:14px; font-weight:500;}
+  .exp-item ul{padding-left:20px; display:flex; flex-direction:column; gap:8px;}
+  .exp-item li{font-size:16px; color:var(--muted); line-height:1.5;}
+
+  /* Skills */
+  .skills-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:16px;
+  }
+  .skill-card{
+    background:#fff; border-radius:var(--radius); padding:28px 26px;
+    border:1px solid var(--divider);
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .skill-card:hover{transform:translateY(-2px); box-shadow:0 12px 28px rgba(0,0,0,0.08);}
+  .skill-card h4{font-size:17px; font-weight:600; margin-bottom:12px;}
+  .skill-card .tags{display:flex; flex-wrap:wrap; gap:6px;}
+  .skill-card .tag{font-size:13px; color:var(--muted);}
+  .skill-card .tag:not(:last-child)::after{content:"·"; margin-left:6px; color:var(--divider);}
+
+  /* Projects */
+  .proj-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .proj-card{
+    background:#fff; border-radius:var(--radius); padding:26px;
+    border:1px solid var(--divider);
+    display:flex; flex-direction:column; justify-content:space-between; gap:16px;
+    min-height:132px;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .proj-card:hover{transform:translateY(-2px); box-shadow:0 12px 28px rgba(0,0,0,0.08);}
+  .proj-card h4{font-size:17px; font-weight:600;}
+  .proj-card p{font-size:14.5px; color:var(--muted); line-height:1.45;}
+  .proj-card .go{font-size:14px; color:var(--accent); font-weight:500;}
+
+  /* Education */
+  .ed-grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:16px;}
+  .ed-card{
+    background:#fff; border-radius:var(--radius); padding:28px 26px;
+    border:1px solid var(--divider);
+  }
+  .ed-card .tag-mini{font-size:13px; color:var(--accent); font-weight:600; margin-bottom:8px;}
+  .ed-card h4{font-size:18px; font-weight:600; margin-bottom:4px;}
+  .ed-card .sub{font-size:15px; color:var(--muted);}
+
+  /* Contact / footer */
+  .contact-panel{
+    text-align:center; padding:88px 24px; background:var(--text); color:#fff; border-radius:var(--radius);
+    margin:0 24px;
+  }
+  .contact-panel h2{font-size:38px; font-weight:700; letter-spacing:-0.015em; margin-bottom:14px;}
+  .contact-panel p{font-size:18px; color:#B5B5B8; max-width:480px; margin:0 auto 32px;}
+  .contact-links{display:flex; gap:20px; justify-content:center; flex-wrap:wrap;}
+  .contact-links a{
+    font-size:15px; padding:10px 20px; border-radius:980px; border:1px solid #424245; color:#fff;
+    transition:background .18s ease;
+  }
+  .contact-links a:hover{background:#2a2a2c;}
+
+  footer.legal{
+    text-align:center; padding:32px 24px; font-size:12.5px; color:var(--muted);
+  }
+
+  @media (max-width: 760px){
+    .navlinks{display:none;}
+    .hero h1{font-size:38px;}
+    .hero .sub{font-size:18px;}
+    .stats{grid-template-columns:repeat(2,1fr);}
+    .exp-item{grid-template-columns:1fr; gap:6px;}
+    .skills-grid{grid-template-columns:1fr;}
+    .proj-grid{grid-template-columns:1fr;}
+    .ed-grid{grid-template-columns:1fr;}
+    section{padding:64px 0;}
+    .contact-panel{padding:64px 20px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="navbar">
+    <div class="brand">Gopi Bharath Makkena</div>
+    <nav class="navlinks">
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+    </nav>
+    <a class="nav-cta" href="mailto:makkenab9@gmail.com">Contact</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">Sr. Cloud, DevOps &amp; Automation Engineer</div>
+  <h1>Engineering the cloud infrastructure that mission-critical systems run on.</h1>
+  <p class="sub">Eight years designing, automating, and scaling secure AWS environments for global enterprises — now channeling that expertise into applied AI and data science research at UNC Charlotte.</p>
+  <div class="hero-ctas">
+    <a class="btn btn-primary" href="mailto:makkenab9@gmail.com">Get in touch</a>
+    <a class="btn btn-secondary" href="https://github.com/gmakkena9" target="_blank" rel="noopener">View GitHub ›</a>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="num">8+</div><div class="label">Years in cloud &amp; DevOps</div></div>
+    <div class="stat"><div class="num">100+</div><div class="label">Apps on managed CI/CD</div></div>
+    <div class="stat"><div class="num">2</div><div class="label">Semesters as TA</div></div>
+    <div class="stat"><div class="num">10</div><div class="label">Public project repos</div></div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Experience</div>
+      <h2>A track record of shipping infrastructure at scale.</h2>
+      <p>From building automation frameworks to leading cloud transformation for enterprise systems — with graduate teaching along the way.</p>
+    </div>
+
+    <div class="exp-list">
+      <div class="exp-item">
+        <div class="period">Jan 2026 — Present</div>
+        <div>
+          <h3>Graduate Teaching Assistant</h3>
+          <div class="org">UNC Charlotte</div>
+          <ul>
+            <li>Support coursework in Big Data, Machine Learning, and Data Mining</li>
+            <li>Help students work through conceptual and hands-on database and analytics problems</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="period">May 2020 — Feb 2022</div>
+        <div>
+          <h3>Sr. Cloud DevOps Engineer</h3>
+          <div class="org">AVEVA Solutions, Hyderabad, India</div>
+          <ul>
+            <li>Automated AWS infrastructure with Terraform, CloudFormation, and Jenkins, cutting manual provisioning time by 70%</li>
+            <li>Built end-to-end CI/CD pipelines for cloud and hybrid applications, raising release frequency by 40%</li>
+            <li>Integrated JMeter performance testing and automated regression checks into CI/CD</li>
+            <li>Built Power BI and AWS QuickSight dashboards for cost, deployment, and performance insight</li>
+            <li>Automated AWS Workspaces provisioning and AMI management with Python and PowerShell</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="period">Oct 2017 — May 2020</div>
+        <div>
+          <h3>Cloud DevOps Engineer</h3>
+          <div class="org">UST Global, Hyderabad, India</div>
+          <ul>
+            <li>Built and maintained Jenkins pipelines across 100+ applications</li>
+            <li>Orchestrated Docker/Kubernetes deployments with Helm for improved scalability</li>
+            <li>Migrated legacy workloads to AWS EC2 and RDS, integrating Hive and Spark for analytics</li>
+            <li>Designed Grafana dashboards and JMeter load tests to monitor CI/CD performance</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="period">Jan 2015 — Jun 2017</div>
+        <div>
+          <h3>QA Automation Engineer</h3>
+          <div class="org">Vincere Semantics, Hyderabad, India</div>
+          <ul>
+            <li>Built automation frameworks with Selenium, JMeter, and CodedUI for web and desktop testing</li>
+            <li>Developed reusable Java and C# test scripts integrated with Jenkins CI</li>
+            <li>Linked test automation reports to Power BI dashboards for real-time defect analytics</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Skills</div>
+      <h2>Command of the full cloud stack.</h2>
+      <p>Deep expertise across AWS, automation, and observability — backed by a growing command of applied AI and machine learning.</p>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h4>Cloud Platforms</h4>
+        <div class="tags">
+          <span class="tag">AWS EC2</span><span class="tag">S3</span><span class="tag">RDS</span>
+          <span class="tag">Lambda</span><span class="tag">VPC</span><span class="tag">IAM</span>
+          <span class="tag">CloudFormation</span><span class="tag">EKS</span><span class="tag">Azure</span><span class="tag">GCP</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4>DevOps &amp; CI/CD</h4>
+        <div class="tags">
+          <span class="tag">Jenkins</span><span class="tag">GitLab CI/CD</span><span class="tag">AWS CodePipeline</span>
+          <span class="tag">XL Release</span><span class="tag">XL Deploy</span><span class="tag">Maven</span><span class="tag">Gradle</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4>Automation</h4>
+        <div class="tags">
+          <span class="tag">Terraform</span><span class="tag">Ansible</span><span class="tag">Selenium</span>
+          <span class="tag">JMeter</span><span class="tag">UiPath</span><span class="tag">Python scripting</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4>Containerization</h4>
+        <div class="tags">
+          <span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">AWS ECS</span><span class="tag">AWS EKS</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4>Monitoring &amp; Observability</h4>
+        <div class="tags">
+          <span class="tag">CloudWatch</span><span class="tag">Grafana</span><span class="tag">Prometheus</span>
+          <span class="tag">ELK Stack</span><span class="tag">Splunk</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4>Data &amp; Analytics</h4>
+        <div class="tags">
+          <span class="tag">Power BI</span><span class="tag">AWS QuickSight</span><span class="tag">Matplotlib</span><span class="tag">Visual Analytics</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4>Programming</h4>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">Java</span><span class="tag">C#</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4>AI &amp; Machine Learning</h4>
+        <div class="tags">
+          <span class="tag">LLMs</span><span class="tag">Tokenization</span><span class="tag">Vector Embeddings</span>
+          <span class="tag">Transformers</span><span class="tag">Agentic AI</span><span class="tag">Prompt Engineering</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4>Security &amp; Compliance</h4>
+        <div class="tags">
+          <span class="tag">IAM</span><span class="tag">KMS</span><span class="tag">AWS Config</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Projects</div>
+      <h2>Proof of work, out in the open.</h2>
+      <p>Applied engineering across Spark, AWS, and distributed data systems — built, tested, and documented from the ground up.</p>
+    </div>
+
+    <div class="proj-grid">
+      <a class="proj-card" href="https://github.com/gmakkena9/itcs6190-taxi-project/tree/main" target="_blank" rel="noopener">
+        <div><h4>itcs6190-taxi-project</h4><p>Data pipeline and analysis project built on taxi trip data</p></div>
+        <div class="go">View repository →</div>
+      </a>
+      <a class="proj-card" href="https://github.com/gmakkena9/Hands-on-Spark-on-AWS/tree/main" target="_blank" rel="noopener">
+        <div><h4>Hands-on-Spark-on-AWS</h4><p>Apache Spark cluster setup and workloads running on AWS</p></div>
+        <div class="go">View repository →</div>
+      </a>
+      <a class="proj-card" href="https://github.com/gmakkena9/ITCS6190-AWS-Core-Services-801438826/tree/main" target="_blank" rel="noopener">
+        <div><h4>ITCS6190-AWS-Core-Services</h4><p>Coursework project working with core AWS services</p></div>
+        <div class="go">View repository →</div>
+      </a>
+      <a class="proj-card" href="https://github.com/gmakkena9/Hands-on-AWS-Core-Services/tree/main" target="_blank" rel="noopener">
+        <div><h4>Hands-on-AWS-Core-Services</h4><p>Applied labs covering core AWS service configuration</p></div>
+        <div class="go">View repository →</div>
+      </a>
+      <a class="proj-card" href="https://github.com/gmakkena9/Handson-L10-Spark-MLlib/tree/main" target="_blank" rel="noopener">
+        <div><h4>Handson-L10-Spark-MLlib</h4><p>Machine learning workflows built with Spark MLlib</p></div>
+        <div class="go">View repository →</div>
+      </a>
+      <a class="proj-card" href="https://github.com/gmakkena9/Handson-Spark-Streaming/tree/main" target="_blank" rel="noopener">
+        <div><h4>Handson-Spark-Streaming</h4><p>Real-time data processing with Spark Streaming</p></div>
+        <div class="go">View repository →</div>
+      </a>
+      <a class="proj-card" href="https://github.com/gmakkena9/Hands-on-Spark-API/tree/main" target="_blank" rel="noopener">
+        <div><h4>Hands-on-Spark-API</h4><p>Exercises working directly with the Spark API</p></div>
+        <div class="go">View repository →</div>
+      </a>
+      <a class="proj-card" href="https://github.com/gmakkena9/Hands-on-SparkSQL/tree/main" target="_blank" rel="noopener">
+        <div><h4>Hands-on-SparkSQL</h4><p>Structured data querying and analysis using SparkSQL</p></div>
+        <div class="go">View repository →</div>
+      </a>
+      <a class="proj-card" href="https://github.com/gmakkena9/Hands-on-HDFS-mapreduce/tree/main" target="_blank" rel="noopener">
+        <div><h4>Hands-on-HDFS-mapreduce</h4><p>Distributed storage and processing labs with HDFS and MapReduce</p></div>
+        <div class="go">View repository →</div>
+      </a>
+      <a class="proj-card" href="https://github.com/gmakkena9/docker-lab-itcs6190/tree/main" target="_blank" rel="noopener">
+        <div><h4>docker-lab-itcs6190</h4><p>Containerization lab covering Docker fundamentals</p></div>
+        <div class="go">View repository →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="education" class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Education &amp; Certifications</div>
+      <h2>Credentials backed by real-world results.</h2>
+    </div>
+
+    <div class="ed-grid">
+      <div class="ed-card">
+        <div class="tag-mini">Fall 2025 — Present</div>
+        <h4>MS, Computer Science</h4>
+        <div class="sub">UNC Charlotte · Data Science concentration</div>
+      </div>
+      <div class="ed-card">
+        <div class="tag-mini">2010 — 2014</div>
+        <h4>B.Tech, Mechanical Engineering</h4>
+        <div class="sub">Vignan's University, India</div>
+      </div>
+      <div class="ed-card">
+        <div class="tag-mini">Certification</div>
+        <h4>AWS Certified Solutions Architect</h4>
+        <div class="sub">Associate level</div>
+      </div>
+      <div class="ed-card">
+        <div class="tag-mini">Certification</div>
+        <h4>Data Visualization with Python</h4>
+        <div class="sub">Applied visual analytics</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="contact-panel">
+    <h2>Let's build something great.</h2>
+    <p>Open to TA, RA, and GRA opportunities — ready to bring eight years of real-world engineering to your team.</p>
+    <div class="contact-links">
+      <a href="mailto:makkenab9@gmail.com">makkenab9@gmail.com</a>
+      <a href="tel:+19808993876">+1 980 899 3876</a>
+      <a href="https://www.linkedin.com/in/gmakkena/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/gmakkena9" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer class="legal">
+  Gopi Bharath Makkena — Charlotte, NC
+</footer>
+
+</body>
+</html>
