@@ -1,20 +1,20 @@
 # Gopi Bharath Makkena — Portfolio
 
-Personal portfolio site showcasing my background as a Cloud, DevOps & Automation Engineer, currently pursuing an MS in Computer Science (Data Science concentration) at UNC Charlotte.
+Personal portfolio site for a Cloud DevOps Engineer with 8+ years of experience, now focused on Agentic AI. I am finishing an MS in Computer Science (Data Science focus) at UNC Charlotte.
 
 **Live site:** https://gmakkena9.github.io/portfolio/
 
-## About
+## What's on the site
 
-This site covers:
-- **Experience** — 8+ years across cloud engineering, DevOps automation, and QA automation, plus current graduate TA work in Big Data, Machine Learning, and Data Mining
-- **Skills** — AWS, Terraform, Docker/Kubernetes, CI/CD tooling, monitoring/observability, and applied AI/ML
-- **Projects** — hands-on labs and coursework repositories in Spark, AWS, and distributed data systems
-- **Education & certifications** — MS in Computer Science (UNC Charlotte), B.Tech in Mechanical Engineering, AWS Certified Solutions Architect
+- **Research** — My Research Assistant work on MultiphaseHUB at UNC Charlotte: AI agents that pull data out of papers and experiments, answer plain-English questions about datasets, and search by meaning. The site runs on Vercel (front end) and Render (Django API).
+- **Experience** — Research Assistant, Graduate and Undergraduate Teaching Assistant (UNC Charlotte), Sr. Cloud DevOps Engineer (AVEVA), Cloud DevOps Engineer (UST Global), and QA Automation Engineer (Vincere Semantics).
+- **Skills** — Agentic AI and LLMs, AWS and hosting (including Vercel and Render), DevOps and CI/CD, programming, data analytics, visual analytics, and monitoring and security.
+- **Projects** — Motion GPT-3, NYC Taxi Big-Data Pipeline (Spark), Serverless ETL on AWS, Real-Time Ride Analytics, and a GCP Cost & CPU Optimization case study (Visual Analytics) with an animated cost chart, plus links to my course lab repositories.
+- **Education & certifications** — MS in Computer Science (UNC Charlotte), B.Tech in Mechanical Engineering, AWS Certified Solutions Architect, Data Visualization with Python.
 
 ## Tech
 
-Single-page site built with plain HTML/CSS (no build step), hosted on GitHub Pages.
+One `index.html` file with plain HTML, CSS and a little JavaScript for the animations. There is no build step and no framework. It is hosted on GitHub Pages and works on phones and desktops.
 
 ## Contact
 
